@@ -147,3 +147,17 @@ def move_files(snakemake, mapping, cmd="mv -v", required=True):
             )
 
     return cmds
+
+
+def common_prefix(strings):
+    """
+    Function to extract the common prefix of a list of strings, since os.path.commonprefix() will be deprecated.
+    """
+
+    if not strings:
+        return ""
+    a, b = min(strings), max(strings)
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    return a[:i]
